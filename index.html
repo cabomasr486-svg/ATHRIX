@@ -14,39 +14,61 @@ header{padding:30px 15px 10px}
 .owner{border:1px solid rgba(255,255,255,.25);border-radius:50px;display:inline-block;padding:7px 18px;margin-top:12px;font-size:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
 .owner b{color:gold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:20px auto;padding:0 14px}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 10px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2)}
-.card:active{transform:scale(.96);border-color:gold;box-shadow:0 0 20px rgba(255,215,0,.4)}
-.card .em{font-size:38px;filter:drop-shadow(0 0 8px rgba(255,215,0,.4))}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 10px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2)}
+.card:active{transform:scale(.96);border-color:gold}
+.card .em{font-size:38px}
 .card h3{margin:10px 0 5px;font-size:17px}
 .card p{font-size:12px;color:#ddd;margin:0;line-height:1.5}
 .full{grid-column:span 2}
-.box{display:none;max-width:520px;margin:10px auto;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.box{display:none;max-width:520px;margin:10px auto;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px}
 input,textarea{width:92%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;margin:8px 0;font-size:15px;outline:none}
-input::placeholder,textarea::placeholder{color:#bbb}
-button{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;border:none;padding:12px 20px;border-radius:14px;font-weight:bold;font-size:15px;cursor:pointer;width:92%;margin-top:8px;box-shadow:0 5px 15px rgba(255,215,0,.3)}
-button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
-button.wa{background:#25D366;color:#fff;box-shadow:0 5px 15px rgba(37,211,102,.4);width:auto;padding:12px 30px;border-radius:50px}
+button{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;border:none;padding:12px 20px;border-radius:14px;font-weight:bold;font-size:15px;cursor:pointer;width:92%;margin-top:8px}
+button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radius:50px}
+button.red{background:linear-gradient(135deg,#ff2d2d,#a80000);color:#fff}
 .result{background:rgba(0,0,0,.4);border:1px dashed rgba(255,215,0,.6);border-radius:14px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7}
 .badge{display:inline-block;background:gold;color:#000;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:20px;margin-top:5px}
-footer{font-size:10px;opacity:.6;margin-top:25px;color:#888;line-height:1.8}
-.idcard{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(0,0,0,.4));border:1px solid rgba(255,215,0,.7);backdrop-filter:blur(10px);border-radius:18px;padding:20px;margin-top:15px;text-align:right}
+footer{font-size:10px;opacity:.6;margin-top:25px;color:#888}
+.idcard{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(0,0,0,.4));border:1px solid rgba(255,215,0,.7);border-radius:18px;padding:20px;margin-top:15px;text-align:right}
 .idcard h2{margin:0;color:gold;font-size:22px}
-.idcard p{margin:6px 0;font-size:13px;color:#ddd}
 .chat{height:180px;overflow-y:auto;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:right;font-size:14px;line-height:1.8}
-.chat div{margin-bottom:6px}
+#bombOverlay{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#bombTimer{font-size:70px;color:#ff2d2d;font-weight:900;text-shadow:0 0 30px red}
+#hackerScreen{display:none;background:#000;color:#00ff00;font-family:monospace;text-align:left;padding:15px;border-radius:12px;height:220px;overflow:hidden;font-size:13px;line-height:1.6;border:1px solid #00ff00}
+.xo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto}
+.xo-grid button{height:70px;font-size:28px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:10px auto}
+.mem-grid button{height:55px;font-size:22px;background:rgba(255,255,255,.12);color:#fff}
+#reactionBox{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;cursor:pointer;background:#333;margin-top:10px}
+#ludoBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:340px;margin:12px auto}
+#ludoBoard div{height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);cursor:pointer}
 </style>
 </head>
 <body>
+
+<div id="bombOverlay">
+<div style="font-size:80px">💣</div>
+<h2 style="color:#ff2d2d;margin:10px 0">قنبلة ATHRIX اتفعلت!</h2>
+<p>لو مبعتش اللينك لـ 3 صحابك في الوقت ده، موبايلك هيتفجر 😈</p>
+<div id="bombTimer">30</div>
+<button class="wa" onclick="defuseBomb()">ابعت اللينك ووقف القنبلة 📲</button>
+<button class="ghost" onclick="defuseBomb()">أنا شجاع، وقفها من غير ما أبعت 😎</button>
+</div>
 
 <header>
 <div class="logo">ATHRIX <span>SYSTEM</span></div>
 <div class="sub">سيستم الألعاب والأسرار الأول في مصر</div>
 <div class="owner">المؤسس والمالك: <b>Galal Ashraf</b> 👑</div>
-<div><span class="badge">VERSION 3.0 - GLASS EDITION ✨</span></div>
+<div><span class="badge">VERSION 5.0 - LUDO EDITION 🎲</span></div>
 <br><button class="wa" onclick="shareWA('ادخل ATHRIX SYSTEM 👑 - سيستم الألعاب والأسرار')">مشاركة على واتساب 📲</button>
 </header>
 
 <div class="grid">
+<div class="card" onclick="openBox('ludo')" style="border-color:gold"><div class="em">🎲</div><h3>لودو مصرية</h3><p>انت ضد الكمبيوتر، اللي يكسب يبقى معلم</p></div>
+<div class="card red" onclick="openBox('hacker')" style="border-color:#ff2d2d"><div class="em">🖥️</div><h3>وضع الهاكر</h3><p>اخترق موبايل صاحبك 😈</p></div>
+<div class="card" onclick="openBox('xo')"><div class="em">❌⭕</div><h3>XO ضد الكمبيوتر</h3><p>اكسبه لو تقدر</p></div>
+<div class="card" onclick="openBox('memory')"><div class="em">🧠</div><h3>لعبة الذاكرة</h3><p>طابق الكروت بسرعة</p></div>
+<div class="card" onclick="openBox('reaction')"><div class="em">⚡</div><h3>سرعة رد الفعل</h3><p>دوس أول ما يخضر</p></div>
 <div class="card" onclick="openBox('idcard')"><div class="em">🪪</div><h3>بطاقة ATHRIX</h3><p>اعمل كارت عضوية باسمك</p></div>
 <div class="card" onclick="openBox('secret')"><div class="em">💬</div><h3>غرفة الأسرار</h3><p>شات مجهول مع الكل</p></div>
 <div class="card" onclick="openBox('sarhni')"><div class="em">💌</div><h3>صارحني</h3><p>ابعت رسالة مجهولة</p></div>
@@ -58,28 +80,31 @@ footer{font-size:10px;opacity:.6;margin-top:25px;color:#888;line-height:1.8}
 <div class="card full" onclick="openBox('roast')"><div class="em">🔥</div><h3>اتفضحت - وضع الروست</h3><p>ابعت فضيحة وسيب الناس تحكم</p></div>
 </div>
 
-<div id="idcard" class="box"><h2>🪪 بطاقة ATHRIX</h2><p>اكتب اسمك واعمل كارتك الخاص</p><input id="idName" placeholder="اكتب اسمك..."><button onclick="makeID()">اعمل بطاقتي 👑</button><div id="idOut"></div></div>
+<div id="ludo" class="box">
+<h2>🎲 لودو مصرية</h2>
+<p>انت 🔴 | الكمبيوتر 🟡</p>
+<p>النرد: <b id="diceNum" style="font-size:28px;color:gold">🎲</b> <span id="ludoTurn">دورك، ارمي النرد!</span></p>
+<button onclick="rollLudo()">ارمي النرد 🎲</button>
+<div id="ludoBoard"></div>
+<div class="result" id="ludoOut">لازم تجيب 6 عشان تطلع من البيت!</div>
+<button class="ghost" onclick="initLudo()">لعبة جديدة 🔄</button>
+</div>
 
-<div id="secret" class="box"><h2>💬 غرفة الأسرار</h2><p>انت هنا مجهول.. اسمك المستعار: <b id="nick" style="color:gold">الشبح 👻</b></p><div class="chat" id="chatBox"><div><b style="color:gold">المجهول:</b> حد هنا؟ 👀</div><div><b style="color:gold">الشبح:</b> انا هنا بس محدش يعرفني 😈</div></div><input id="chatMsg" placeholder="اكتب رسالة مجهولة..."><button onclick="sendChat()">ابعت في الغرفة</button></div>
-
-<div id="sarhni" class="box"><h2>💌 صارحني</h2><textarea id="sMsg" placeholder="اكتب رسالتك المجهولة..."></textarea><button onclick="copyText('sMsg','تم نسخ رسالتك')">نسخ الرسالة 📋</button><button class="ghost" onclick="shareWA('صارحني في ATHRIX')">مشاركة واتساب</button></div>
-
-<div id="kashf" class="box"><h2>🕵️ كشفك</h2><p>واحد صاحبك بعت: <b>"انت أكتر واحد ضحكني السنة دي"</b><br>تفتكر مين؟</p><button onclick="guess(this,false)">أحمد</button><button onclick="guess(this,false)">يوسف</button><button onclick="guess(this,true)">عمر</button><div class="result" id="kOut">اختار واحد وشوف هتكشفه ولا لأ...</div></div>
-
+<div id="hacker" class="box"><h2>🖥️ وضع الهاكر</h2><p>اكتب اسم صاحبك اللي عايز تهكره</p><input id="hackName" placeholder="اسم الضحية..."><button class="red" onclick="startHack()">ابدأ الاختراق 😈</button><div id="hackerScreen"></div><div id="hackOut"></div></div>
+<div id="xo" class="box"><h2>❌⭕ XO</h2><p>انت X والكمبيوتر O</p><div class="xo-grid" id="xoGrid"></div><div class="result" id="xoOut">دورك.. العب!</div><button class="ghost" onclick="initXO()">العب تاني</button></div>
+<div id="memory" class="box"><h2>🧠 لعبة الذاكرة</h2><p>طابق كل الكروت المتشابهة</p><div class="mem-grid" id="memGrid"></div><div class="result" id="memOut">محاولات: 0</div><button class="ghost" onclick="initMem()">العب تاني</button></div>
+<div id="reaction" class="box"><h2>⚡ سرعة رد الفعل</h2><p>استنى لحد ما المربع يبقى أخضر ودوس بسرعة</p><div id="reactionBox" onclick="reactClick()">دوس هنا عشان تبدأ</div><div class="result" id="reactOut">جاهز؟</div></div>
+<div id="idcard" class="box"><h2>🪪 بطاقة ATHRIX</h2><input id="idName" placeholder="اكتب اسمك..."><button onclick="makeID()">اعمل بطاقتي 👑</button><div id="idOut"></div></div>
+<div id="secret" class="box"><h2>💬 غرفة الأسرار</h2><p>اسمك المستعار: <b id="nick" style="color:gold">الشبح 👻</b></p><div class="chat" id="chatBox"><div><b style="color:gold">المجهول:</b> حد هنا؟ 👀</div></div><input id="chatMsg" placeholder="اكتب رسالة مجهولة..."><button onclick="sendChat()">ابعت في الغرفة</button></div>
+<div id="sarhni" class="box"><h2>💌 صارحني</h2><textarea id="sMsg" placeholder="اكتب رسالتك المجهولة..."></textarea><button onclick="sendSarhni()">ابعت لجلال دلوقتي 💌</button><div class="result" id="sOut">رسالتك هتوصل لجلال على الواتساب على طول</div></div>
+<div id="kashf" class="box"><h2>🕵️ كشفك</h2><p>واحد صاحبك بعت: <b>"انت أكتر واحد ضحكني السنة دي"</b></p><button onclick="guess(this,false)">أحمد</button><button onclick="guess(this,false)">يوسف</button><button onclick="guess(this,true)">عمر</button><div class="result" id="kOut">اختار واحد...</div></div>
 <div id="vote" class="box"><h2>❤️ مين بيحبك؟</h2><button onclick="vote('بيحبك ❤️')">بيحبك ❤️</button><button onclick="vote('بيغير منك 😒')">بيغير منك 😒</button><button onclick="vote('معجب بيك 😍')">معجب بيك 😍</button><div class="result" id="vOut">بيحبك: 0 | بيغير: 0 | معجب: 0</div></div>
-
 <div id="quiz" class="box"><h2>🎯 مين يعرفك أكتر؟</h2><p><b>سؤال 1:</b> أكتر أكلة بتحبها؟</p><button onclick="qAns(this,true)">كشري</button><button onclick="qAns(this,false)">بيتزا</button><button onclick="qAns(this,false)">شاورما</button><div class="result" id="qOut">لو جاوبت صح، انت تعرف جلال بجد 👑</div></div>
+<div id="basma" class="box"><h2>👆 بصمتك</h2><p>عدد البصمات: <b id="count" style="color:gold">0</b></p><input id="bName" placeholder="اسمك..."><input id="bMsg" placeholder="سيب رسالة..."><button onclick="saveBasma()">سيب بصمتك</button><div class="result" id="bOut">لسه مفيش حد قبلك..</div></div>
+<div id="capsule" class="box"><h2>⏳ كبسولة الزمن</h2><textarea id="cMsg" placeholder="اكتب رسالة هتتفتح بعد سنة..."></textarea><button onclick="copyText('cMsg','تم قفل الكبسولة!')">اقفل الكبسولة 🔒</button></div>
+<div id="roast" class="box"><h2>🔥 اتفضحت</h2><p>فضيحة النهاردة: <b>"بيخاف من القطط"</b></p><button onclick="roast(true)">حقيقية 😂</button><button onclick="roast(false)">كدب 🙄</button><div class="result" id="rOut">حقيقية: 0 | كدب: 0</div></div>
 
-<div id="basma" class="box"><h2>👆 بصمتك</h2><p>عدد البصمات: <b id="count" style="color:gold">0</b></p><input id="bName" placeholder="اسمك..."><input id="bMsg" placeholder="سيب رسالة للي بعدك..."><button onclick="saveBasma()">سيب بصمتك</button><div class="result" id="bOut">لسه مفيش حد قبلك.. انت أول بصمة!</div></div>
-
-<div id="capsule" class="box"><h2>⏳ كبسولة الزمن</h2><textarea id="cMsg" placeholder="اكتب رسالة هتتفتح بعد سنة..."></textarea><button onclick="copyText('cMsg','تم قفل الكبسولة! هتتفتح بعد سنة ⏳')">اقفل الكبسولة 🔒</button><div class="result">الكبسولة اتقفلت.. ممنوع الفتح قبل ميعادها 😈</div></div>
-
-<div id="roast" class="box"><h2>🔥 اتفضحت</h2><p>فضيحة النهاردة: <b>"بيخاف من القطط"</b><br>تفتكر حقيقية ولا كدب؟</p><button onclick="roast(true)">حقيقية 😂</button><button onclick="roast(false)">كدب 🙄</button><div class="result" id="rOut">حقيقية: 0 | كدب: 0</div></div>
-
-<footer>
-© 2026 Galal Ashraf - ATHRIX<br>
-All Rights Reserved
-</footer>
+<footer>© 2026 Galal Ashraf - ATHRIX<br>All Rights Reserved</footer>
 
 <script>
 let votes={love:0,jealous:0,crush:0}, roastV={t:0,f:0};
@@ -88,13 +113,35 @@ document.getElementById('nick').innerText=nicks[Math.floor(Math.random()*nicks.l
 function openBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView({behavior:'smooth'});}
 function copyText(id,msg){let v=document.getElementById(id).value;if(!v) return alert('اكتب حاجة الأول');navigator.clipboard.writeText(v);alert(msg);}
 function shareWA(t){window.open('https://wa.me/?text='+encodeURIComponent(t+' 👑 https://cabomasr486-svg.github.io/ATHRIX/'));}
-function guess(btn,ok){document.getElementById('kOut').innerText=ok?'صح! كشفته 🎉 اسمه عمر، اتفضح خلاص':'غلط! مش هو ده، حاول تاني 😂';}
+function guess(btn,ok){document.getElementById('kOut').innerText=ok?'صح! كشفته 🎉':'غلط! حاول تاني 😂';}
 function vote(type){if(type.includes('بيحبك'))votes.love++;else if(type.includes('بيغير'))votes.jealous++;else votes.crush++;document.getElementById('vOut').innerText='بيحبك: '+votes.love+' | بيغير: '+votes.jealous+' | معجب: '+votes.crush;}
-function qAns(btn,ok){document.getElementById('qOut').innerText=ok?'صح يا وحش! انت تعرفه بجد 👑':'غلط! انت لسه متعرفوش كويس 😂';}
-function roast(t){if(t)roastV.t++;else roastV.f++;document.getElementById('rOut').innerText='حقيقية: '+roastV.t+' | كدب: '+roastV.f+' - لو وصلت 70% حقيقية، الاسم هيتكشف!';}
-function saveBasma(){let n=document.getElementById('bName').value, m=document.getElementById('bMsg').value;if(!n||!m) return alert('اكتب اسمك ورسالتك');let c=parseInt(document.getElementById('count').innerText)+1;document.getElementById('count').innerText=c;document.getElementById('bOut').innerText='بصمة '+n+': '+m;alert('تم! بصمتك اتسجلت 👆');}
-function makeID(){let n=document.getElementById('idName').value;if(!n) return alert('اكتب اسمك الأول');let num=Math.floor(1000+Math.random()*9000);document.getElementById('idOut').innerHTML='<div class="idcard"><p>ATHRIX SYSTEM 👑</p><h2>'+n+'</h2><p>رقم العضوية: ATH-'+num+'</p><p>الرتبة: عضو ذهبي ⭐</p><p>المؤسس: Galal Ashraf</p></div><button onclick="shareWA(\'انا بقيت عضو في ATHRIX 👑 رقم عضويتي ATH-'+num+'\')">مشاركة بطاقتي 📲</button>';}
+function qAns(btn,ok){document.getElementById('qOut').innerText=ok?'صح يا وحش! 👑':'غلط! 😂';}
+function roast(t){if(t)roastV.t++;else roastV.f++;document.getElementById('rOut').innerText='حقيقية: '+roastV.t+' | كدب: '+roastV.f;}
+function saveBasma(){let n=document.getElementById('bName').value, m=document.getElementById('bMsg').value;if(!n||!m) return alert('اكتب اسمك ورسالتك');let c=parseInt(document.getElementById('count').innerText)+1;document.getElementById('count').innerText=c;document.getElementById('bOut').innerText='بصمة '+n+': '+m;alert('تم! 👆');}
+function makeID(){let n=document.getElementById('idName').value;if(!n) return alert('اكتب اسمك الأول');let num=Math.floor(1000+Math.random()*9000);document.getElementById('idOut').innerHTML='<div class="idcard"><p>ATHRIX SYSTEM 👑</p><h2>'+n+'</h2><p>رقم العضوية: ATH-'+num+'</p><p>الرتبة: عضو ذهبي ⭐</p><p>المؤسس: Galal Ashraf</p></div><button onclick="shareWA(\'انا بقيت عضو في ATHRIX 👑\')">مشاركة بطاقتي 📲</button>';}
 function sendChat(){let m=document.getElementById('chatMsg').value;if(!m) return;let nick=document.getElementById('nick').innerText;let box=document.getElementById('chatBox');box.innerHTML+='<div><b style="color:gold">'+nick+':</b> '+m+'</div>';document.getElementById('chatMsg').value='';box.scrollTop=box.scrollHeight;}
+function sendSarhni(){let m=document.getElementById('sMsg').value;if(!m) return alert('اكتب رسالتك الأول 💌');let text='رسالة صارحني جديدة 💌 من ATHRIX:\n\n'+m;window.open('https://wa.me/201068012034?text='+encodeURIComponent(text));document.getElementById('sMsg').value='';document.getElementById('sOut').innerText='تم! رسالتك اتبعتت لجلال بنجاح ✅';}
+let bombTime=30, bombInt=setInterval(()=>{bombTime--;document.getElementById('bombTimer').innerText=bombTime;if(bombTime<=0){clearInterval(bombInt);document.getElementById('bombOverlay').innerHTML='<div style="font-size:80px">💥</div><h2>BOOOOM! 😂</h2><p>هزرنا معاك.. موبايلك سليم</p><button onclick="document.getElementById(\'bombOverlay\').style.display=\'none\'">ادخل السيستم 👑</button>';}},1000);
+function defuseBomb(){clearInterval(bombInt);shareWA('الحقني! قنبلة ATHRIX هتنفجر في موبايلي 💣');setTimeout(()=>{document.getElementById('bombOverlay').style.display='none';},800);}
+function startHack(){let name=document.getElementById('hackName').value||'الضحية';let scr=document.getElementById('hackerScreen');scr.style.display='block';scr.innerHTML='';let lines=['> جاري الاتصال بـ '+name+'...','> تم اختراق الواي فاي...','> جاري سحب الصور... 45%','> جاري سحب رسائل الواتساب... 78%','> جاري سحب جهات الاتصال... 99%','> تم الاختراق بنجاح ✅'];let i=0;let int=setInterval(()=>{if(i<lines.length){scr.innerHTML+=lines[i]+'<br>';scr.scrollTop=scr.scrollHeight;i++;}else{clearInterval(int);document.getElementById('hackOut').innerHTML='<div class="result">😂😂 هزرنا معاك يا '+name+'<br>محدش اخترقك، ده مقلب ATHRIX!<br><button class="wa" onclick="shareWA(\'عملت مقلب اختراق في صاحبي 😈 جربوه فيا\')">اعمل المقلب في صاحبك 📲</button></div>';}},700);}
+let xoBoard=[], xoOver=false;
+function initXO(){xoBoard=['','','','','','','','',''];xoOver=false;let g=document.getElementById('xoGrid');g.innerHTML='';for(let i=0;i<9;i++){let b=document.createElement('button');b.onclick=()=>xoPlay(i,b);g.appendChild(b);}document.getElementById('xoOut').innerText='دورك.. العب!';}
+function xoPlay(i,btn){if(xoBoard[i]||xoOver) return; xoBoard[i]='X';btn.innerText='X';if(checkXO('X')){document.getElementById('xoOut').innerText='كسبت! انت الكينج 👑';xoOver=true;return;}if(!xoBoard.includes('')){document.getElementById('xoOut').innerText='تعادل!';xoOver=true;return;}let empty=xoBoard.map((v,idx)=>v==''?idx:-1).filter(v=>v>=0);let pick=empty[Math.floor(Math.random()*empty.length)];xoBoard[pick]='O';document.getElementById('xoGrid').children[pick].innerText='O';if(checkXO('O')){document.getElementById('xoOut').innerText='الكمبيوتر كسبك 😂 حاول تاني';xoOver=true;}}
+function checkXO(p){let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(a=>a.every(idx=>xoBoard[idx]==p));}
+initXO();
+let memCards=[], memFirst=null, memLock=false, memTries=0, memMatched=0;
+function initMem(){let emojis=['🔥','👑','💣','😈','🔥','👑','💣','😈'];emojis.sort(()=>Math.random()-0.5);memCards=emojis;memFirst=null;memLock=false;memTries=0;memMatched=0;let g=document.getElementById('memGrid');g.innerHTML='';emojis.forEach((e,i)=>{let b=document.createElement('button');b.innerText='?';b.onclick=()=>memPlay(i,b);g.appendChild(b);});document.getElementById('memOut').innerText='محاولات: 0';}
+function memPlay(i,btn){if(memLock||btn.innerText!='?') return; btn.innerText=memCards[i];if(!memFirst){memFirst={i,btn};return;}memTries++;document.getElementById('memOut').innerText='محاولات: '+memTries;if(memCards[memFirst.i]==memCards[i] && memFirst.i!=i){memMatched++;memFirst=null;if(memMatched==4) document.getElementById('memOut').innerText='خلصتها في '+memTries+' محاولة! انت عبقري 🧠👑';}else{memLock=true;let f=memFirst.btn;setTimeout(()=>{f.innerText='?';btn.innerText='?';memFirst=null;memLock=false;},600);}}
+initMem();
+let reactState='idle', reactStart=0, reactTimeout=null;
+function reactClick(){let box=document.getElementById('reactionBox');if(reactState=='idle'){reactState='wait';box.style.background='#ffaa00';box.innerText='استنى... لما يبقى أخضر دوس!';document.getElementById('reactOut').innerText='استنى...';reactTimeout=setTimeout(()=>{reactState='go';box.style.background='#00c853';box.innerText='دووووس دلوقتي! ⚡';reactStart=Date.now();},1500+Math.random()*2000);}else if(reactState=='wait'){clearTimeout(reactTimeout);reactState='idle';box.style.background='#333';box.innerText='استعجلت! دوس عشان تبدأ تاني';}else if(reactState=='go'){let ms=Date.now()-reactStart;reactState='idle';box.style.background='#333';box.innerText='دوس عشان تلعب تاني';let msg=ms<250?'انت صاروخ! ⚡👑':ms<400?'سريع جدا! 🔥':'عايز تدريب 😂';document.getElementById('reactOut').innerText='رد فعلك: '+ms+' ملي ثانية - '+msg;}}
+let ludoPos={red:[-1,-1],yellow:[-1,-1]}, ludoTurn='red', ludoDice=0, ludoCanMove=false;
+function initLudo(){ludoPos={red:[-1,-1],yellow:[-1,-1]};ludoTurn='red';ludoDice=0;ludoCanMove=false;document.getElementById('ludoOut').innerText='لازم تجيب 6 عشان تطلع من البيت!';document.getElementById('ludoTurn').innerText='دورك، ارمي النرد!';renderLudo();}
+function renderLudo(){let board=document.getElementById('ludoBoard');if(!board) return;board.innerHTML='';for(let i=0;i<40;i++){let cell=document.createElement('div');if(i==39){cell.style.background='gold';cell.style.color='#000';cell.innerText='🏠';}let txt='';ludoPos.red.forEach(p=>{if(p==i) txt+='🔴';});ludoPos.yellow.forEach(p=>{if(p==i) txt+='🟡';});if(i==0){let r=ludoPos.red.filter(p=>p==-1).length;let y=ludoPos.yellow.filter(p=>p==-1).length;if(r>0) txt+=' 🔴'.repeat(r);if(y>0) txt+=' 🟡'.repeat(y);}if(txt) cell.innerText=txt;cell.onclick=()=>{if(ludoTurn=='red'&&ludoCanMove) tryMoveLudo(i);};board.appendChild(cell);}}
+function rollLudo(){if(ludoTurn!='red'||ludoCanMove) return;ludoDice=Math.floor(Math.random()*6)+1;document.getElementById('diceNum').innerText=['','⚀','⚁','⚂','⚃','⚄','⚅'][ludoDice];let can=ludoPos.red.some(p=>p==-1?ludoDice==6:p+ludoDice<=39);if(!can){document.getElementById('ludoOut').innerText='ملكش حركة، جبت '+ludoDice+' 😂 الدور على الكمبيوتر';setTimeout(()=>{ludoTurn='yellow';computerLudo();},900);return;}ludoCanMove=true;document.getElementById('ludoTurn').innerText='جبت '+ludoDice+'! دوس على عسكري من عساكرك';document.getElementById('ludoOut').innerText='دوس على مربع فيه 🔴 عشان تحركه';renderLudo();}
+function tryMoveLudo(cellIdx){let idx=ludoPos.red.findIndex(p=>p==cellIdx);if(idx==-1 && cellIdx==0 && ludoDice==6) idx=ludoPos.red.findIndex(p=>p==-1);if(idx==-1) return;if(ludoPos.red[idx]==-1 && ludoDice!=6) return;if(ludoPos.red[idx]!=-1 && ludoPos.red[idx]+ludoDice>39) return;if(ludoPos.red[idx]==-1) ludoPos.red[idx]=0;else ludoPos.red[idx]+=ludoDice;let pos=ludoPos.red[idx];let eaten=ludoPos.yellow.findIndex(p=>p==pos&&pos!=0&&pos!=39);if(eaten!=-1){ludoPos.yellow[eaten]=-1;document.getElementById('ludoOut').innerText='أكلته! 😈🟡 رجع بيته، العب تاني!';}else document.getElementById('ludoOut').innerText='حركت! 🔴 بقيت في مربع '+pos;if(ludoPos.red.every(p=>p==39)){document.getElementById('ludoOut').innerText='كسبت! انت المعلم 👑🔴';ludoTurn='done';renderLudo();return;}if(ludoDice==6&&eaten==-1){document.getElementById('ludoOut').innerText='جبت 6! ارمي تاني 👑';ludoCanMove=false;renderLudo();return;}ludoCanMove=false;ludoTurn='yellow';document.getElementById('ludoTurn').innerText='دور الكمبيوتر 🟡...';setTimeout(computerLudo,900);renderLudo();}
+function computerLudo(){let d=Math.floor(Math.random()*6)+1;document.getElementById('diceNum').innerText=['','⚀','⚁','⚂','⚃','⚄','⚅'][d];let can=ludoPos.yellow.some(p=>p==-1?d==6:p+d<=39);if(!can){document.getElementById('ludoOut').innerText='الكمبيوتر جاب '+d+' وملوش حركة 😂 دورك!';ludoTurn='red';document.getElementById('ludoTurn').innerText='دورك، ارمي النرد!';renderLudo();return;}let options=ludoPos.yellow.map((p,i)=>i).filter(i=>ludoPos.yellow[i]==-1?d==6:ludoPos.yellow[i]+d<=39);let pick=options[Math.floor(Math.random()*options.length)];if(ludoPos.yellow[pick]==-1) ludoPos.yellow[pick]=0;else ludoPos.yellow[pick]+=d;let pos=ludoPos.yellow[pick];let eaten=ludoPos.red.findIndex(p=>p==pos&&pos!=0&&pos!=39);if(eaten!=-1){ludoPos.red[eaten]=-1;document.getElementById('ludoOut').innerText='الكمبيوتر أكلك! 😭🟡 رجعت بيتك';}else document.getElementById('ludoOut').innerText='الكمبيوتر جاب '+d+' واتحرك لـ '+pos;if(ludoPos.yellow.every(p=>p==39)){document.getElementById('ludoOut').innerText='الكمبيوتر كسبك 😂 عايز تارك؟';ludoTurn='done';renderLudo();return;}if(d==6){setTimeout(computerLudo,900);renderLudo();return;}ludoTurn='red';document.getElementById('ludoTurn').innerText='دورك، ارمي النرد!';renderLudo();}
+initLudo();
 </script>
 </body>
 </html>

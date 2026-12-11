@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بصمتك - Basmtak | Galal Ashraf</title>
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;text-align:center;padding:20px;margin:0}
+h1{font-size:40px} .gold{color:gold}
+.card{background:#1c1c1c;border:1px solid gold;border-radius:20px;padding:20px;max-width:420px;margin:20px auto}
+input{width:90%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
+button{background:gold;color:#000;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;width:90%}
+.fingerprint{font-size:80px}
+</style>
+</head>
+<body>
+<h1>👆 <span class="gold">بصمتك</span></h1>
+<p>سيب علامتك في الترند | المؤسس: <b>Galal Ashraf</b></p>
+<h2>عدد البصمات: <span id="count" class="gold">0</span></h2>
+<div class="card">
+<p>💌 رسالة من اللي قبلك:</p>
+<h3 id="prevMsg">لسه مفيش حد قبلك.. انت أول بصمة!</h3>
+</div>
+<div class="card">
+<div class="fingerprint">👆</div>
+<input id="name" placeholder="اكتب اسمك...">
+<input id="msg" placeholder="سيب رسالة للي بعدك...">
+<button onclick="save()">سيب بصمتك</button>
+</div>
+<div class="card" id="myCard" style="display:none">
+<h2 id="myName"></h2>
+<p id="myMsg2"></p>
+<button onclick="share()">مشاركة على واتساب 📲</button>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAbs7t9OKOjl8NbZw572-dcMEyMhp6Gx8E",
+  authDomain: "athrix-a993b.firebaseapp.com",
+  projectId: "athrix-a993b",
+  storageBucket: "athrix-a993b.firebasestorage.app",
+  messagingSenderId: "555513297078",
+  appId: "1:555513297078:web:adf6f7cbef447931b40e17",
+  measurementId: "G-P5R57VK3HJ"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+async function load(){
+  try{
+    const all = await getDocs(collection(db,"basmat"));
+    document.getElementById('count').innerText = all.size;
+    const q = query(collection(db,"basmat"), orderBy("time","desc"), limit(1));
+    const snap = await getDocs(q);
+    if(!snap.empty){
+      const d = snap.docs[0].data();
+      document.getElementById('prevMsg').innerText = d.msg + " - " + d.name;
+    }
+  }catch(e){ console.log(e); }
+}
+load();
+window.save = async function(){
+  const name = document.getElementById('name').value.trim();
+  const msg = document.getElementById('msg').value.trim();
+  if(!name || !msg) return alert("اكتب اسمك ورسالتك الأول");
+  await addDoc(collection(db,"basmat"), {name, msg, time: Date.now()});
+  document.getElementById('myCard').style.display='block';
+  document.getElementById('myName').innerText = "بصمة " + name;
+  document.getElementById('myMsg2').innerText = msg;
+  load();
+  alert("تم! بصمتك اتسجلت 👆");
+}
+window.share = function(){
+  window.open("https://wa.me/?text=" + encodeURIComponent("سيبت بصمتي في ترند بصمتك 👆 تعال سيب بصمتك انت كمان"));
+}
+</script>
+</body>
+</html>

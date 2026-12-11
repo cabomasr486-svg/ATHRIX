@@ -7,12 +7,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff;font-family:'Segoe UI',sans-serif;text-align:center;padding-bottom:20px;background:radial-gradient(circle at 20% 20%,#2a1500 0%,#0a0a0a 40%,#000 100%);min-height:100vh}
 header{padding:30px 15px 10px}.logo{font-size:55px;font-weight:900;letter-spacing:3px;text-shadow:0 0 25px rgba(255,215,0,.5)}.logo span{color:gold}.sub{color:#ccc;margin-top:5px}
-.owner{border:1px solid rgba(255,255,255,.25);border-radius:50px;display:inline-block;padding:7px 18px;margin-top:12px;font-size:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}.owner b{color:gold}
+.owner{border:1px solid rgba(255,255,255,.25);border-radius:50px;display:inline-block;padding:7px 18px;margin-top:12px;font-size:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}.owner b{color:gold}.owner img{width:40px;height:40px;border-radius:50%;border:2px solid gold;vertical-align:middle;margin-left:6px;object-fit:cover}
 .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:14px auto;padding:0 14px}
 .stat{flex:1;min-width:100px;background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 5px}.stat b{display:block;font-size:18px;color:gold}.stat span{font-size:11px;color:#ddd}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:20px auto;padding:0 14px}
-.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 10px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
-.card:active{transform:scale(.96);border-color:gold}.card .em{font-size:38px}.card h3{margin:10px 0 5px;font-size:17px}.card p{font-size:12px;color:#ddd;margin:0;line-height:1.5}.full{grid-column:span 2}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 10px;cursor:pointer}.card:active{transform:scale(.96);border-color:gold}.card .em{font-size:38px}.card h3{margin:10px 0 5px;font-size:17px}.card p{font-size:12px;color:#ddd;margin:0;line-height:1.5}.full{grid-column:span 2}
 .box{display:none;max-width:520px;margin:10px auto;background:rgba(20,20,20,.95);backdrop-filter:blur(16px);border:1px solid rgba(255,215,0,.4);border-radius:22px;padding:20px;position:relative}
 .box-top{display:flex;justify-content:space-between;align-items:center}.close-x{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;width:36px!important;height:36px;border-radius:50%;padding:0!important;font-size:18px;margin:0!important}
 input,textarea,select{width:92%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;margin:8px 0;font-size:15px;outline:none}select option{color:#000}
@@ -31,15 +30,14 @@ button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radi
 .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:10px auto}.mem-grid button{height:55px;font-size:22px;background:rgba(255,255,255,.15);color:#fff}
 #reactionBox{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;cursor:pointer;background:#333;margin-top:10px}
 #ludoBoard{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:340px;margin:12px auto}#ludoBoard div{height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);cursor:pointer}
-#wheel{width:260px;height:260px;border-radius:50%;margin:15px auto;border:6px solid gold;background:conic-gradient(#ff2d2d 0 60deg,#ffd700 60deg 120deg,#25D366 120deg 180deg,#00bfff 180deg 240deg,#a100ff 240deg 300deg,#ff6b00 300deg 360deg);display:flex;align-items:center;justify-content:center;transition:transform 3s cubic-bezier(.1,.9,.2,1);box-shadow:0 0 30px rgba(255,215,0,.4)}
+#wheel{width:260px;height:260px;border-radius:50%;margin:15px auto;border:6px solid gold;background:conic-gradient(#ff2d2d 0 60deg,#ffd700 60deg 120deg,#25D366 120deg 180deg,#00bfff 180deg 240deg,#a100ff 240deg 300deg,#ff6b00 300deg 360deg);display:flex;align-items:center;justify-content:center;transition:transform 3s cubic-bezier(.1,.9,.2,1)}
 #wheelCenter{width:80px;height:80px;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
 #welcomeOverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
 .welcome-card{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,215,0,.6);border-radius:24px;padding:25px;max-width:380px;width:100%}
 .live-dot{width:10px;height:10px;background:#00ff00;border-radius:50%;display:inline-block;animation:blink 1s infinite}@keyframes blink{50%{opacity:.2}}
 .bar{height:10px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:gold}
-/* صارحني زي الصورة */
 .sarhni-head{background:#1a1a1a;border-radius:18px;padding:20px 10px 15px;margin:-5px -5px 12px}
-.sarhni-ava{width:110px;height:110px;border-radius:50%;border:4px solid #555;object-fit:cover;background:#333}
+.sarhni-ava{width:110px;height:110px;border-radius:50%;border:4px solid gold;object-fit:cover;background:#333}
 .sarhni-name{font-size:38px;font-weight:700;margin:8px 0 2px}
 .sarhni-link{font-size:15px;color:#fff;word-break:break-all}
 .sarhni-sub{font-size:14px;color:#ddd;margin:8px 0 12px}
@@ -50,7 +48,7 @@ button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radi
 .sarhni-tabs button.active{background:#222!important;color:#fff!important}
 .sarhni-count{display:flex;justify-content:space-between;align-items:center;color:#222;background:#fff;padding:8px 12px;border-radius:12px;font-size:16px;font-weight:bold}
 .sarhni-count button{width:auto!important;background:#eee!important;color:#333!important;padding:6px 12px!important;font-size:13px!important;margin:0!important;border-radius:8px!important}
-.msg-card{background:#fff;color:#222;border-radius:14px;padding:12px;margin-top:12px;text-align:right;position:relative}
+.msg-card{background:#fff;color:#222;border-radius:14px;padding:12px;margin-top:12px;text-align:right}
 .msg-top{display:flex;justify-content:space-between;align-items:center}
 .msg-star{font-size:26px;color:#bbb;cursor:pointer}.msg-star.fav{color:gold}
 .msg-who{font-size:14px;color:#777}.msg-who b{color:#333;font-size:16px}
@@ -60,14 +58,19 @@ button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radi
 .msg-actions button{width:auto!important;padding:8px 14px!important;font-size:13px!important;margin:0!important;border-radius:8px!important}
 .btn-del{background:#d66!important;color:#fff!important}.btn-show{background:#2f8aa6!important;color:#fff!important}
 .msg-like{font-size:16px;cursor:pointer}
+#subwayCanvas{width:100%;max-width:480px;height:380px;background:linear-gradient(#87CEEB,#FFD700);border-radius:16px;border:3px solid gold;touch-action:none}
+.subway-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.subway-controls button{padding:14px 5px!important;font-size:20px!important;margin:0!important}
+.galal-img{width:80px;height:80px;border-radius:50%;border:3px solid gold;object-fit:cover}
 </style>
 </head>
 <body>
-<div id="welcomeOverlay"><div class="welcome-card"><div style="font-size:60px">👑</div><h2 id="welcomeTitle" style="color:gold;margin:10px 0">أهلاً بيك في ATHRIX!</h2><p id="welcomeText" style="line-height:1.7;color:#ddd">نورت السيستم يا بطل! جاهز تلعب وتتفضح وتكشف صحابك؟ 😂</p><input id="welcomeName" placeholder="اكتب اسمك..."><button class="glass-gold" onclick="saveWelcomeName()">ادخل السيستم 👑</button><button class="glass-btn" onclick="closeWelcome()">دخول سريع 😎</button><p style="font-size:11px;color:#aaa;margin-top:10px">انضم لـ <b id="welcomeCount" style="color:gold">1,247</b> واحد دخلوا قبلك 🔥</p></div></div>
+<div id="welcomeOverlay"><div class="welcome-card"><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg" style="width:90px;height:90px;border-radius:50%;border:3px solid gold;object-fit:cover"><div style="font-size:40px">👑</div><h2 id="welcomeTitle" style="color:gold;margin:10px 0">أهلاً بيك في ATHRIX!</h2><p id="welcomeText" style="line-height:1.7;color:#ddd">نورت السيستم يا بطل! جاهز تلعب وتتفضح وتكشف صحابك؟ 😂</p><input id="welcomeName" placeholder="اكتب اسمك..."><button class="glass-gold" onclick="saveWelcomeName()">ادخل السيستم 👑</button><button class="glass-btn" onclick="closeWelcome()">دخول سريع 😎</button><p style="font-size:11px;color:#aaa;margin-top:10px">انضم لـ <b id="welcomeCount" style="color:gold">1,247</b> واحد دخلوا قبلك 🔥</p></div></div>
 <div id="bombOverlay"><div style="font-size:80px">💣</div><h2 style="color:#ff2d2d">قنبلة ATHRIX اتفعلت!</h2><p>لو مبعتش اللينك لـ 3 صحابك هتنفجر 😈</p><div id="bombTimer">30</div><button class="wa" onclick="defuseBomb()">ابعت اللينك ووقف القنبلة 📲</button><button class="glass-btn" onclick="defuseBomb()">أنا شجاع، وقفها من غير ما أبعت 😎</button></div>
-<header id="mainHeader"><div class="logo">ATHRIX <span>SYSTEM</span></div><div class="sub">سيستم الألعاب والأسرار الأول في مصر</div><div class="owner">المؤسس والمالك: <b>Galal Ashraf</b> 👑</div><div><span class="badge">VERSION 9.0 - SARHNI EDITION 💌</span></div><br><div id="helloUser" style="margin-top:10px;font-size:15px;color:gold;font-weight:bold"></div><button class="wa" onclick="shareWA('ادخل ATHRIX SYSTEM 👑')">مشاركة على واتساب 📲</button></header>
+<header id="mainHeader"><div class="logo">ATHRIX <span>SYSTEM</span></div><div class="sub">سيستم الألعاب والأسرار الأول في مصر</div><div class="owner"><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg"> المؤسس والمالك: <b>Galal Ashraf</b> 👑</div><div><span class="badge">VERSION 12.0 - FINAL FINAL بصورتك 👑</span></div><br><div id="helloUser" style="margin-top:10px;font-size:15px;color:gold;font-weight:bold"></div><button class="wa" onclick="shareWA('ادخل ATHRIX SYSTEM 👑')">مشاركة على واتساب 📲</button></header>
 <div class="stats" id="mainStats"><div class="stat">👀 <b id="visitCount">1,247</b><span>زار الموقع</span></div><div class="stat"><span class="live-dot"></span> <b id="onlineCount">23</b><span>أونلاين دلوقتي</span></div><div class="stat">🎮 <b id="gamesCount">3,892</b><span>لعبة اتلعبت</span></div><div class="stat">🔥 <b id="lastVisitor">عمر</b><span>آخر واحد دخل</span></div></div>
 <div id="mainGrid" class="grid">
+<div class="card full" onclick="openBox('subway')" style="border:2px solid gold;background:linear-gradient(135deg,rgba(255,215,0,.25),rgba(255,100,0,.25))"><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg" class="galal-img"><h3>🚇 صب واي - العب بجلال 🔥 NEW!</h3><p>اجري بصورة جلال ولم الكوينز</p></div>
 <div class="card" onclick="openBox('wheel')"><div class="em">🎡</div><h3>عجلة الحظ</h3><p>لف وشوف حظك</p></div>
 <div class="card" onclick="openBox('song')"><div class="em">🎤</div><h3>تحدي الأغاني</h3><p>10 أغاني جديدة</p></div>
 <div class="card" onclick="openBox('horoscope')"><div class="em">🔮</div><h3>حظك اليوم</h3><p>برجك وحظك</p></div>
@@ -87,6 +90,16 @@ button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radi
 <div class="card full" onclick="openBox('roast')"><div class="em">🔥</div><h3>اتفضحت</h3><p>10 فضايح جديدة</p></div>
 </div>
 
+<div id="subway" class="box"><div class="box-top"><h2>🚇 صب واي ATHRIX</h2><button class="close-x" onclick="closeBox()">✕</button></div>
+<div style="display:flex;align-items:center;gap:10px;justify-content:center;background:rgba(255,215,0,.15);padding:10px;border-radius:14px"><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg" class="galal-img"><div style="text-align:right"><b>البطل: الملك جلال 👑</b><br><span style="font-size:12px;color:#ccc">اجري ولم الكوينز واهرب من القطر</span></div></div>
+<div style="display:flex;justify-content:space-between;background:rgba(0,0,0,.5);padding:8px 12px;border-radius:12px;font-weight:bold;margin-top:10px"><span>🏆 <b id="subScore" style="color:gold">0</b></span><span>🪙 <b id="subCoins" style="color:gold">0</b></span><span>🥇 <b id="subBest" style="color:gold">0</b></span></div>
+<canvas id="subwayCanvas" width="480" height="380"></canvas>
+<div class="result" id="subOut">دوس ابدأ واجري! 🏃‍♂️💨</div>
+<button class="glass-gold" onclick="startSubway()">ابدأ الجري 🏃‍♂️</button>
+<div class="subway-controls"><button class="glass-btn" onclick="subMove(-1)">◀️ شمال</button><button class="glass-btn" onclick="subJump()">⬆️ نط</button><button class="glass-btn" onclick="subMove(1)">يمين ▶️</button></div>
+<button class="glass-btn" onclick="subSlide()">⬇️ تزحلق 🛹</button>
+<button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
+
 <div id="wheel" class="box"><div class="box-top"><h2>🎡 عجلة حظ</h2><button class="close-x" onclick="closeBox()">✕</button></div><div style="font-size:30px">👇</div><div id="wheel"><div id="wheelCenter">🎡</div></div><div class="result" id="wheelOut">دوس لف وشوف حظك 😈</div><button class="glass-gold" onclick="spinWheel()">لف العجلة 🎡</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="song" class="box"><div class="box-top"><h2>🎤 تحدي الأغاني</h2><button class="close-x" onclick="closeBox()">✕</button></div><p style="font-size:28px" id="songEmoji">🦁👑❤️</p><div id="songBtns"></div><div class="result" id="songOut">النقاط: 0 | سؤال 1 من 10</div><button class="glass-gold" onclick="nextSong()">أغنية تانية 🎶</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="horoscope" class="box"><div class="box-top"><h2>🔮 حظك اليوم</h2><button class="close-x" onclick="closeBox()">✕</button></div><input id="hName" placeholder="اكتب اسمك..."><select id="hZodiac"><option value="">اختر برجك...</option><option>الحمل ♈</option><option>الثور ♉</option><option>الجوزاء ♊</option><option>السرطان ♋</option><option>الأسد ♌</option><option>العذراء ♍</option><option>الميزان ♎</option><option>العقرب ♏</option><option>القوس ♐</option><option>الجدي ♑</option><option>الدلو ♒</option><option>الحوت ♓</option></select><button class="glass-gold" onclick="showHoroscope()">اعرف حظي 🔮</button><div class="result" id="hOut">اكتب اسمك وبرجك ✨</div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
@@ -97,49 +110,18 @@ button.wa{background:#25D366;color:#fff;width:auto;padding:12px 30px;border-radi
 <div id="reaction" class="box"><div class="box-top"><h2>⚡ رد الفعل</h2><button class="close-x" onclick="closeBox()">✕</button></div><div id="reactionBox" onclick="reactClick()">دوس هنا عشان تبدأ</div><div class="result" id="reactOut">جاهز؟</div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="idcard" class="box"><div class="box-top"><h2>🪪 بطاقة ATHRIX</h2><button class="close-x" onclick="closeBox()">✕</button></div><input id="idName" placeholder="اكتب اسمك..."><button class="glass-gold" onclick="makeID()">اعمل بطاقتي 👑</button><div id="idOut"></div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="secret" class="box"><div class="box-top"><h2>💬 غرفة الأسرار</h2><button class="close-x" onclick="closeBox()">✕</button></div><p>اسمك: <b id="nick" style="color:gold">الشبح 👻</b></p><div class="chat" id="chatBox"><div><b style="color:gold">المجهول:</b> حد هنا؟ 👀</div></div><input id="chatMsg" placeholder="اكتب رسالة مجهولة..."><button class="glass-btn" onclick="sendChat()">ابعت في الغرفة</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
-
-<!-- صارحني زي الصورة بالظبط -->
 <div id="sarhni" class="box" style="padding:0;overflow:hidden">
-<div class="sarhni-head">
-<div style="text-align:left"><button class="close-x" onclick="closeBox()" style="background:#444">✕</button></div>
-<img class="sarhni-ava" src="https://i.ibb.co/5g8Y7Yk/avatar.jpg" onerror="this.src='https://via.placeholder.com/110/333/fff?text=G'">
-<div class="sarhni-name">galal</div>
-<div class="sarhni-link">https://97933092341871.sarhne.com</div>
-<div class="sarhni-sub">شارك الرابط وابدأ بتلقي الرسائل والصراحات</div>
-<button class="sarhni-share" onclick="shareWA('صارحني يا صاحبي 💌 https://97933092341871.sarhne.com - ابعتلي أي حاجة من غير ما اعرف انت مين')">مشاركة و تلقي الرسائل</button>
-</div>
-<div class="sarhni-wrap">
-<div class="sarhni-tabs">
-<button id="tab-inbox" class="active" onclick="showSarhniTab('inbox')">💬 رسائل واردة</button>
-<button id="tab-fav" onclick="showSarhniTab('fav')">⭐ المفضلة</button>
-<button id="tab-sent" onclick="showSarhniTab('sent')">✈️ مرسلة</button>
-</div>
-<div id="sarhniSendBox" style="background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;text-align:right">
-<p style="color:#222;margin:0 0 8px;font-weight:bold">ابعت لجلال صراحة مجهولة 💌</p>
-<textarea id="sMsg" placeholder="اكتب اللي في قلبك... محدش هيعرف انت مين 👀" style="width:100%;color:#222;background:#f5f5f5;border:1px solid #ddd"></textarea>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-<button style="flex:1;background:#ff6b5e!important;color:#fff!important;margin:0!important" onclick="sendSarhniNew()">ابعت صراحة 💌</button>
-<button style="flex:1;background:#25D366!important;color:#fff!important;margin:0!important" onclick="sendSarhniWA()">ابعت على واتساب 📲</button>
-</div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-<button class="glass-btn" style="flex:1;color:#333!important;background:#eee!important;margin:0!important" onclick="quickSarhni('انت جدع أوي والله 👑')">انت جدع 👑</button>
-<button class="glass-btn" style="flex:1;color:#333!important;background:#eee!important;margin:0!important" onclick="quickSarhni('بحبك 😍')">بحبك 😍</button>
-<button class="glass-btn" style="flex:1;color:#333!important;background:#eee!important;margin:0!important" onclick="quickSarhni('انت أكتر واحد بيضحكني 😂')">بتضحكني 😂</button>
-</div>
-</div>
-<div class="sarhni-count"><button onclick="alert('فلتر: الكل / المفضلة / الجديدة')">☰ خيارات</button><span>الرسائل : <span id="sarhniTotal">50</span></span></div>
-<div id="sarhniList"></div>
-<button class="glass-btn" onclick="closeBox()">رجوع للقايمة ↩️</button>
-</div>
-</div>
-
+<div class="sarhni-head"><div style="text-align:left"><button class="close-x" onclick="closeBox()" style="background:#444">✕</button></div><img class="sarhni-ava" src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg"><div class="sarhni-name">galal</div><div class="sarhni-link">https://97933092341871.sarhne.com</div><div class="sarhni-sub">شارك الرابط وابدأ بتلقي الرسائل والصراحات</div><button class="sarhni-share" onclick="shareWA('صارحني يا صاحبي 💌 https://97933092341871.sarhne.com')">مشاركة و تلقي الرسائل</button></div>
+<div class="sarhni-wrap"><div class="sarhni-tabs"><button id="tab-inbox" class="active" onclick="showSarhniTab('inbox')">💬 رسائل واردة</button><button id="tab-fav" onclick="showSarhniTab('fav')">⭐ المفضلة</button><button id="tab-sent" onclick="showSarhniTab('sent')">✈️ مرسلة</button></div>
+<div style="background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;text-align:right"><p style="color:#222;margin:0 0 8px;font-weight:bold">ابعت لجلال صراحة مجهولة 💌</p><textarea id="sMsg" placeholder="اكتب اللي في قلبك... محدش هيعرف انت مين 👀" style="width:100%;color:#222;background:#f5f5f5;border:1px solid #ddd"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button style="flex:1;background:#ff6b5e!important;color:#fff!important;margin:0!important" onclick="sendSarhniNew()">ابعت صراحة 💌</button><button style="flex:1;background:#25D366!important;color:#fff!important;margin:0!important" onclick="sendSarhniWA()">واتساب 📲</button></div></div>
+<div class="sarhni-count"><button onclick="alert('فلتر: الكل')">☰ خيارات</button><span>الرسائل : <span id="sarhniTotal">50</span></span></div><div id="sarhniList"></div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div></div>
 <div id="kashf" class="box"><div class="box-top"><h2>🕵️ كشفك</h2><button class="close-x" onclick="closeBox()">✕</button></div><p id="kashfMsg">واحد بعت: <b>"انت أكتر واحد ضحكني"</b></p><div id="kashfBtns"></div><div class="result" id="kOut">اختار واحد...</div><button class="glass-gold" onclick="nextKashf()">رسالة تانية 🕵️</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="vote" class="box"><div class="box-top"><h2>❤️ مين بيحبك؟</h2><button class="close-x" onclick="closeBox()">✕</button></div><button class="glass-btn" onclick="vote('love')">بيحبك ❤️</button><button class="glass-btn" onclick="vote('jealous')">بيغير منك 😒</button><button class="glass-btn" onclick="vote('crush')">معجب بيك 😍</button><div class="result" id="vOut">بيحبك: 0 | بيغير: 0 | معجب: 0</div><div id="voteBars"></div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="quiz" class="box"><div class="box-top"><h2>🎯 مين يعرفك أكتر؟</h2><button class="close-x" onclick="closeBox()">✕</button></div><p id="quizQ"><b>أكتر أكلة بتحبها؟</b></p><div id="quizBtns"></div><div class="result" id="qOut">سؤال 1 من 5</div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="basma" class="box"><div class="box-top"><h2>👆 بصمتك</h2><button class="close-x" onclick="closeBox()">✕</button></div><p>عدد البصمات: <b id="count" style="color:gold">0</b></p><input id="bName" placeholder="اسمك..."><input id="bMsg" placeholder="سيب رسالة..."><button class="glass-gold" onclick="saveBasma()">سيب بصمتك</button><div class="result" id="bOut">لسه مفيش حد قبلك..</div><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="capsule" class="box"><div class="box-top"><h2>⏳ كبسولة الزمن</h2><button class="close-x" onclick="closeBox()">✕</button></div><textarea id="cMsg" placeholder="رسالة هتتفتح بعد سنة..."></textarea><button class="glass-btn" onclick="copyText('cMsg','تم قفل الكبسولة!')">اقفل الكبسولة 🔒</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
 <div id="roast" class="box"><div class="box-top"><h2>🔥 اتفضحت</h2><button class="close-x" onclick="closeBox()">✕</button></div><p id="roastMsg">فضيحة: <b>"بيخاف من القطط"</b></p><button class="glass-btn" onclick="roast(true)">حقيقية 😂</button><button class="glass-btn" onclick="roast(false)">كدب 🙄</button><div class="result" id="rOut">حقيقية: 0 | كدب: 0</div><button class="glass-gold" onclick="nextRoast()">فضيحة تانية 🔥</button><button class="glass-btn" onclick="closeBox()">رجوع ↩️</button></div>
-<footer>© 2026 Galal Ashraf - ATHRIX<br>All Rights Reserved</footer>
+<footer>© 2026 Galal Ashraf - ATHRIX<br><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg" style="width:40px;height:40px;border-radius:50%;border:2px solid gold;object-fit:cover;margin-top:6px"><br>All Rights Reserved</footer>
 <script>
 let baseVisits=1247,myVisits=parseInt(localStorage.getItem('athrix_visits')||'0'),totalVisits=baseVisits+Math.floor(Math.random()*50)+myVisits,savedName=localStorage.getItem('athrix_name'),names=['عمر','يوسف','أحمد','مريم','نور','سارة','علي','ليلى','كريم','حبيبة'];
 document.getElementById('visitCount').innerText=totalVisits.toLocaleString('en');document.getElementById('welcomeCount').innerText=totalVisits.toLocaleString('en');document.getElementById('lastVisitor').innerText=names[Math.floor(Math.random()*names.length)];document.getElementById('onlineCount').innerText=18+Math.floor(Math.random()*20);document.getElementById('gamesCount').innerText=(3892+myVisits*3).toLocaleString('en');
@@ -150,7 +132,7 @@ setInterval(()=>{let o=document.getElementById('onlineCount');o.innerText=parseI
 let votes={love:0,jealous:0,crush:0},roastV={t:0,f:0};
 let nicks=['الشبح 👻','المجهول 🥷','الفضولي 👀','الملك 👑','الغامض 😈'];document.getElementById('nick').innerText=nicks[Math.floor(Math.random()*nicks.length)];
 function openBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById('mainGrid').style.display='none';document.getElementById('mainStats').style.display='none';document.getElementById('mainHeader').style.display='none';let el=document.getElementById(id);el.style.display='block';window.scrollTo({top:0,behavior:'smooth'});if(id=='kashf')nextKashf();if(id=='roast')nextRoast();if(id=='quiz')renderQuiz();if(id=='sarhni')renderSarhni();}
-function closeBox(){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById('mainGrid').style.display='grid';document.getElementById('mainStats').style.display='flex';document.getElementById('mainHeader').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+function closeBox(){stopSubway();document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById('mainGrid').style.display='grid';document.getElementById('mainStats').style.display='flex';document.getElementById('mainHeader').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
 function copyText(id,msg){let v=document.getElementById(id).value;if(!v)return alert('اكتب حاجة الأول');navigator.clipboard.writeText(v);alert(msg);}
 function shareWA(t){window.open('https://wa.me/?text='+encodeURIComponent(t+' 👑 https://cabomasr486-svg.github.io/ATHRIX/'));}
 function guess(b,ok){document.getElementById('kOut').innerText=ok?'صح! كشفته 🎉':'غلط! حاول تاني 😂';}
@@ -164,30 +146,18 @@ let quizData=[{q:'أكتر أكلة بتحبها؟',opts:['كشري','بيتزا
 function renderQuiz(){let q=quizData[quizIdx];document.getElementById('quizQ').innerHTML='<b>سؤال '+(quizIdx+1)+' من 5:</b> '+q.q;let box=document.getElementById('quizBtns');box.innerHTML='';q.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='glass-btn';b.innerText=o;b.onclick=()=>qAns(i);box.appendChild(b);});document.getElementById('qOut').innerText='نقطك: '+quizScore+' / 5';}
 function qAns(i){if(i==quizData[quizIdx].ans){quizScore++;document.getElementById('qOut').innerText='صح! 👑 نقطك: '+quizScore;}else{document.getElementById('qOut').innerText='غلط 😂 نقطك: '+quizScore;}setTimeout(()=>{quizIdx++;if(quizIdx>=quizData.length){document.getElementById('quizQ').innerText='خلصت! 🎉';document.getElementById('quizBtns').innerHTML='<button class="glass-gold" onclick="quizIdx=0;quizScore=0;renderQuiz()">العب تاني 🔄</button>';document.getElementById('qOut').innerText='جبت '+quizScore+' من 5 '+(quizScore>=4?'انت تعرف جلال بجد 👑':'لسه بدري عليك 😂');}else renderQuiz();},800);}
 function saveBasma(){let n=document.getElementById('bName').value,m=document.getElementById('bMsg').value;if(!n||!m)return alert('اكتب اسمك ورسالتك');let c=parseInt(document.getElementById('count').innerText)+1;document.getElementById('count').innerText=c;document.getElementById('bOut').innerText='بصمة '+n+': '+m;alert('تم! 👆');}
-function makeID(){let n=document.getElementById('idName').value;if(!n)return alert('اكتب اسمك');let num=Math.floor(1000+Math.random()*9000);document.getElementById('idOut').innerHTML='<div class="idcard"><p>ATHRIX SYSTEM 👑</p><h2>'+n+'</h2><p>رقم العضوية: ATH-'+num+'</p><p>الرتبة: عضو ذهبي ⭐</p><p>المؤسس: Galal Ashraf</p></div><button class="glass-btn" onclick="shareWA(\'انا بقيت عضو في ATHRIX 👑\')">مشاركة بطاقتي 📲</button>';}
+function makeID(){let n=document.getElementById('idName').value;if(!n)return alert('اكتب اسمك');let num=Math.floor(1000+Math.random()*9000);document.getElementById('idOut').innerHTML='<div class="idcard"><p>ATHRIX SYSTEM 👑</p><img src="https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg" style="width:60px;height:60px;border-radius:50%;border:2px solid gold;object-fit:cover"><h2>'+n+'</h2><p>رقم العضوية: ATH-'+num+'</p><p>الرتبة: عضو ذهبي ⭐</p><p>المؤسس: Galal Ashraf</p></div><button class="glass-btn" onclick="shareWA(\'انا بقيت عضو في ATHRIX 👑\')">مشاركة بطاقتي 📲</button>';}
 function sendChat(){let m=document.getElementById('chatMsg').value;if(!m)return;let nick=document.getElementById('nick').innerText;let box=document.getElementById('chatBox');box.innerHTML+='<div><b style="color:gold">'+nick+':</b> '+m+'</div>';document.getElementById('chatMsg').value='';box.scrollTop=box.scrollHeight;}
-// === صارحني زي sarhne ===
-let sarhniMsgs=JSON.parse(localStorage.getItem('athrix_sarhni')||'null')||[{text:'لا محصلش 🙂',time:'منذ شهران',likes:0,fav:false,hidden:false,sender:'مجهول'},{text:'انت جدع أوي والله 👑',time:'منذ شهر',likes:3,fav:true,hidden:false,sender:'مجهول'},{text:'وحشتني أوي يا صاحبي',time:'منذ أسبوع',likes:1,fav:false,hidden:false,sender:'مجهول'},{text:'بتضحكني كل ما اشوفك 😂',time:'منذ يومين',likes:5,fav:false,hidden:false,sender:'مجهول'}];
+let sarhniMsgs=JSON.parse(localStorage.getItem('athrix_sarhni')||'null')||[{text:'لا محصلش 🙂',time:'منذ شهران',likes:0,fav:false,hidden:false},{text:'انت جدع أوي والله 👑',time:'منذ شهر',likes:3,fav:true,hidden:false},{text:'وحشتني أوي يا صاحبي',time:'منذ أسبوع',likes:1,fav:false,hidden:false},{text:'بتضحكني كل ما اشوفك 😂',time:'منذ يومين',likes:5,fav:false,hidden:false}];
 let sarhniTab='inbox',sarhniSent=[];
 function saveSarhni(){localStorage.setItem('athrix_sarhni',JSON.stringify(sarhniMsgs));}
 function showSarhniTab(t){sarhniTab=t;['inbox','fav','sent'].forEach(x=>document.getElementById('tab-'+x).classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');renderSarhni();}
-function renderSarhni(){
-let list=document.getElementById('sarhniList');list.innerHTML='';
-let data=sarhniTab=='inbox'?sarhniMsgs.filter(m=>!m.hidden):sarhniTab=='fav'?sarhniMsgs.filter(m=>m.fav):sarhniSent;
-document.getElementById('sarhniTotal').innerText=50+sarhniMsgs.length-4;
-if(data.length==0){list.innerHTML='<div style="background:#fff;color:#333;border-radius:12px;padding:20px;margin-top:12px">لسه مفيش رسايل هنا.. ابعت أول رسالة 💌</div>';return;}
-data.forEach((m,idx)=>{
-let realIdx=sarhniMsgs.indexOf(m);
-let div=document.createElement('div');div.className='msg-card';
-div.innerHTML='<div class="msg-top"><span class="msg-star '+(m.fav?'fav':'')+'" onclick="toggleFav('+realIdx+')">★</span><span class="msg-who">مجهول : <b>'+m.time+'</b></span><span class="msg-icon">✉️</span></div><div class="msg-text">'+(m.hidden?'••••••••':'')+m.text+'</div><div class="msg-actions"><span class="msg-like" onclick="likeMsg('+realIdx+')">👍 '+m.likes+'</span><span style="color:#333">👀 من المرسل؟</span><span><button class="btn-show" onclick="revealMsg('+realIdx+')">✈️ أظهار</button> <button class="btn-del" onclick="deleteMsg('+realIdx+')">🗑️ حذف</button></span></div>';
-list.appendChild(div);
-});}
+function renderSarhni(){let list=document.getElementById('sarhniList');list.innerHTML='';let data=sarhniTab=='inbox'?sarhniMsgs.filter(m=>!m.hidden):sarhniTab=='fav'?sarhniMsgs.filter(m=>m.fav):sarhniSent;document.getElementById('sarhniTotal').innerText=50+sarhniMsgs.length-4;if(data.length==0){list.innerHTML='<div style="background:#fff;color:#333;border-radius:12px;padding:20px;margin-top:12px">لسه مفيش رسايل هنا.. ابعت أول رسالة 💌</div>';return;}data.forEach((m)=>{let realIdx=sarhniMsgs.indexOf(m);let div=document.createElement('div');div.className='msg-card';div.innerHTML='<div class="msg-top"><span class="msg-star '+(m.fav?'fav':'')+'" onclick="toggleFav('+realIdx+')">★</span><span class="msg-who">مجهول : <b>'+m.time+'</b></span><span class="msg-icon">✉️</span></div><div class="msg-text">'+m.text+'</div><div class="msg-actions"><span class="msg-like" onclick="likeMsg('+realIdx+')">👍 '+m.likes+'</span><span style="color:#333">👀 من المرسل؟</span><span><button class="btn-show" onclick="revealMsg('+realIdx+')">✈️ أظهار</button> <button class="btn-del" onclick="deleteMsg('+realIdx+')">🗑️ حذف</button></span></div>';list.appendChild(div);});}
 function toggleFav(i){sarhniMsgs[i].fav=!sarhniMsgs[i].fav;saveSarhni();renderSarhni();}
 function likeMsg(i){sarhniMsgs[i].likes++;saveSarhni();renderSarhni();}
 function deleteMsg(i){if(!confirm('تحذف الرسالة دي؟'))return;sarhniMsgs.splice(i,1);saveSarhni();renderSarhni();}
-function revealMsg(i){let names=['عمر','يوسف','أحمد','نور','سارة','علي','مريم'];let who=names[Math.floor(Math.random()*names.length)];alert('👀 المرسل ممكن يكون: '+who+'\n(هزار يا عم، محدش هيعرف بجد 😂)');}
-function sendSarhniNew(){let m=document.getElementById('sMsg').value.trim();if(!m)return alert('اكتب رسالتك الأول 💌');sarhniMsgs.unshift({text:m,time:'الآن',likes:0,fav:false,hidden:false,sender:'مجهول'});sarhniSent.unshift({text:m,time:'الآن',likes:0,fav:false,hidden:false});saveSarhni();document.getElementById('sMsg').value='';showSarhniTab('inbox');alert('تم! اتبعتت لجلال 💌 محدش هيعرف انت مين 👀');}
-function quickSarhni(t){document.getElementById('sMsg').value=t;sendSarhniNew();}
+function revealMsg(i){let names=['عمر','يوسف','أحمد','نور','سارة','علي','مريم'];alert('👀 المرسل ممكن يكون: '+names[Math.floor(Math.random()*names.length)]+'\n(هزار يا عم 😂)');}
+function sendSarhniNew(){let m=document.getElementById('sMsg').value.trim();if(!m)return alert('اكتب رسالتك الأول 💌');sarhniMsgs.unshift({text:m,time:'الآن',likes:0,fav:false,hidden:false});sarhniSent.unshift({text:m,time:'الآن',likes:0,fav:false,hidden:false});saveSarhni();document.getElementById('sMsg').value='';showSarhniTab('inbox');alert('تم! اتبعتت لجلال 💌');}
 function sendSarhniWA(){let m=document.getElementById('sMsg').value;if(!m)return alert('اكتب رسالتك الأول 💌');window.open('https://wa.me/201068012034?text='+encodeURIComponent('رسالة صارحني 💌 من ATHRIX:\n\n'+m));document.getElementById('sMsg').value='';}
 renderSarhni();
 let bombTime=30,bombInt=setInterval(()=>{bombTime--;document.getElementById('bombTimer').innerText=bombTime;if(bombTime<=0){clearInterval(bombInt);document.getElementById('bombOverlay').innerHTML='<div style="font-size:80px">💥</div><h2>BOOOOM! 😂</h2><p>هزرنا معاك.. موبايلك سليم</p><button onclick="document.getElementById(\'bombOverlay\').style.display=\'none\'">ادخل السيستم 👑</button>';}},1000);
@@ -215,6 +185,36 @@ function rollLudo(){if(ludoTurn!='red'||ludoCanMove)return;ludoDice=Math.floor(M
 function tryMoveLudo(cellIdx){let idx=ludoPos.red.findIndex(p=>p==cellIdx);if(idx==-1&&cellIdx==0&&ludoDice==6)idx=ludoPos.red.findIndex(p=>p==-1);if(idx==-1)return;if(ludoPos.red[idx]==-1&&ludoDice!=6)return;if(ludoPos.red[idx]!=-1&&ludoPos.red[idx]+ludoDice>39)return;if(ludoPos.red[idx]==-1)ludoPos.red[idx]=0;else ludoPos.red[idx]+=ludoDice;let pos=ludoPos.red[idx];let eaten=ludoPos.yellow.findIndex(p=>p==pos&&pos!=0&&pos!=39);if(eaten!=-1){ludoPos.yellow[eaten]=-1;document.getElementById('ludoOut').innerText='أكلته! 😈 رجع بيته';}else document.getElementById('ludoOut').innerText='حركت! 🔴 مربع '+pos;if(ludoPos.red.every(p=>p==39)){document.getElementById('ludoOut').innerText='كسبت! انت المعلم 👑🔴';ludoTurn='done';renderLudo();return;}if(ludoDice==6&&eaten==-1){document.getElementById('ludoOut').innerText='جبت 6! ارمي تاني 👑';ludoCanMove=false;renderLudo();return;}ludoCanMove=false;ludoTurn='yellow';document.getElementById('ludoTurn').innerText='دور الكمبيوتر 🟡...';setTimeout(computerLudo,900);renderLudo();}
 function computerLudo(){let d=Math.floor(Math.random()*6)+1;document.getElementById('diceNum').innerText=['','⚀','⚁','⚂','⚃','⚄','⚅'][d];let can=ludoPos.yellow.some(p=>p==-1?d==6:p+d<=39);if(!can){document.getElementById('ludoOut').innerText='الكمبيوتر جاب '+d+' وملوش حركة 😂 دورك!';ludoTurn='red';document.getElementById('ludoTurn').innerText='دورك، ارمي النرد!';renderLudo();return;}let options=ludoPos.yellow.map((p,i)=>i).filter(i=>ludoPos.yellow[i]==-1?d==6:ludoPos.yellow[i]+d<=39);let pick=options[Math.floor(Math.random()*options.length)];if(ludoPos.yellow[pick]==-1)ludoPos.yellow[pick]=0;else ludoPos.yellow[pick]+=d;let pos=ludoPos.yellow[pick];let eaten=ludoPos.red.findIndex(p=>p==pos&&pos!=0&&pos!=39);if(eaten!=-1){ludoPos.red[eaten]=-1;document.getElementById('ludoOut').innerText='الكمبيوتر أكلك! 😭 رجعت بيتك';}else document.getElementById('ludoOut').innerText='الكمبيوتر جاب '+d+' واتحرك لـ '+pos;if(ludoPos.yellow.every(p=>p==39)){document.getElementById('ludoOut').innerText='الكمبيوتر كسبك 😂 عايز تارك؟';ludoTurn='done';renderLudo();return;}if(d==6){setTimeout(computerLudo,900);renderLudo();return;}ludoTurn='red';document.getElementById('ludoTurn').innerText='دورك، ارمي النرد!';renderLudo();}
 initLudo();
+let subCanvas=document.getElementById('subwayCanvas'),subCtx=subCanvas.getContext('2d');
+let subRunning=false,subScore=0,subCoinsCollected=0,subBest=parseInt(localStorage.getItem('athrix_subway_best')||'0'),subLane=1,subY=0,subVy=0,subSliding=0,subSlideTimer=0,subObstacles=[],subCoinsArr=[],subSpeed=5,subFrame=0,subLoop=null,subTouchX=null,subTouchY=null;
+let galalImg=new Image();galalImg.src='https://i.ibb.co/b538f4sn/IMG-20261211-WA5148.jpg';
+document.getElementById('subBest').innerText=subBest;
+function startSubway(){subRunning=true;subScore=0;subCoinsCollected=0;subLane=1;subY=0;subVy=0;subSliding=0;subObstacles=[];subCoinsArr=[];subSpeed=5;subFrame=0;document.getElementById('subOut').innerText='اجري يا جلال! 🏃‍♂️💨';if(subLoop)cancelAnimationFrame(subLoop);subLoop=requestAnimationFrame(subDraw);}
+function stopSubway(){subRunning=false;if(subLoop)cancelAnimationFrame(subLoop);}
+function subMove(d){if(!subRunning)return;subLane=Math.max(0,Math.min(2,subLane+d));}
+function subJump(){if(!subRunning||subY!=0)return;subVy=-13;}
+function subSlide(){if(!subRunning)return;subSliding=1;subSlideTimer=25;subY=0;subVy=0;}
+subCanvas.addEventListener('touchstart',e=>{let t=e.touches[0];subTouchX=t.clientX;subTouchY=t.clientY;},{passive:true});
+subCanvas.addEventListener('touchend',e=>{let t=e.changedTouches[0];let dx=t.clientX-subTouchX,dy=t.clientY-subTouchY;if(Math.abs(dx)>Math.abs(dy)){subMove(dx>0?1:-1);}else{if(dy<-20)subJump();else if(dy>20)subSlide();}},{passive:true});
+document.addEventListener('keydown',e=>{if(document.getElementById('subway').style.display!='block')return;if(e.key=='ArrowLeft')subMove(-1);if(e.key=='ArrowRight')subMove(1);if(e.key=='ArrowUp')subJump();if(e.key=='ArrowDown')subSlide();});
+function subDraw(){
+if(!subRunning)return;
+subFrame++;subScore+=1;if(subFrame%300==0)subSpeed+=0.5;
+if(subFrame%60==0){let lane=Math.floor(Math.random()*3);let type=Math.random()<0.5?'low':'high';subObstacles.push({lane,y:-60,type});}
+if(subFrame%45==0){let lane=Math.floor(Math.random()*3);subCoinsArr.push({lane,y:-40});}
+if(subY>0||subVy!=0){subY+=subVy;subVy+=0.8;if(subY>=0){subY=0;subVy=0;}}
+if(subSlideTimer>0){subSlideTimer--;if(subSlideTimer==0)subSliding=0;}
+subCtx.clearRect(0,0,480,380);
+subCtx.fillStyle='#8B4513';subCtx.fillRect(0,0,480,380);
+for(let i=0;i<3;i++){subCtx.fillStyle='#555';subCtx.fillRect(40+i*140,0,120,380);subCtx.fillStyle='#FFD700';subCtx.fillRect(40+i*140,0,4,380);}
+let playerX=40+subLane*140+60,playerY=300+subY;
+try{subCtx.save();subCtx.beginPath();subCtx.arc(playerX,playerY+20,26,0,Math.PI*2);subCtx.clip();subCtx.drawImage(galalImg,playerX-26,playerY-6,52,52);subCtx.restore();subCtx.beginPath();subCtx.arc(playerX,playerY+20,26,0,Math.PI*2);subCtx.strokeStyle='gold';subCtx.lineWidth=3;subCtx.stroke();}catch(e){subCtx.font='40px Arial';subCtx.textAlign='center';subCtx.fillText(subSliding?'🛹':'🏃‍♂️',playerX,playerY+40);}
+subCtx.fillStyle='#fff';subCtx.font='bold 12px Arial';subCtx.textAlign='center';subCtx.fillText('GLAL 👑',playerX,playerY+55);
+for(let i=subObstacles.length-1;i>=0;i--){let o=subObstacles[i];o.y+=subSpeed;let ox=40+o.lane*140+60;subCtx.font='38px Arial';subCtx.fillText(o.type=='low'?'🚧':'🚂',ox,o.y+40);if(o.y>380)subObstacles.splice(i,1);else if(Math.abs(o.y-300)<35&&o.lane==subLane){let hit=false;if(o.type=='low'&&subY==0&&!subSliding)hit=true;if(o.type=='high'&&!subSliding&&subY==0)hit=true;if(o.type=='low'&&subSliding)hit=false;if(o.type=='high'&&subY<-40)hit=false;if(hit){subRunning=false;if(subScore>subBest){subBest=subScore;localStorage.setItem('athrix_subway_best',subBest);document.getElementById('subBest').innerText=subBest;}document.getElementById('subOut').innerHTML='💥 خبطت يا جلال! GAME OVER 😂<br>جبت '+subScore+' نقطة و '+subCoinsCollected+' كوين 🪙<br><button class="glass-gold" onclick="startSubway()">العب تاني 🔄</button>';return;}}}
+for(let i=subCoinsArr.length-1;i>=0;i--){let c=subCoinsArr[i];c.y+=subSpeed;let cx=40+c.lane*140+60;subCtx.font='26px Arial';subCtx.fillText('🪙',cx,c.y+30);if(c.y>380)subCoinsArr.splice(i,1);else if(Math.abs(c.y-300)<35&&c.lane==subLane){subCoinsArr.splice(i,1);subCoinsCollected++;subScore+=20;document.getElementById('subCoins').innerText=subCoinsCollected;}}
+document.getElementById('subScore').innerText=subScore;
+subLoop=requestAnimationFrame(subDraw);
+}
 </script>
 </body>
 </html>

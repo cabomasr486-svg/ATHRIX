@@ -3,76 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بصمتك - Basmtak | Galal Ashraf</title>
+<title>ATHRIX SYSTEM | Galal Ashraf</title>
 <style>
-body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;text-align:center;padding:20px;margin:0}
-h1{font-size:40px} .gold{color:gold}
-.card{background:#1c1c1c;border:1px solid gold;border-radius:20px;padding:20px;max-width:420px;margin:20px auto}
-input{width:90%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:16px}
-button{background:gold;color:#000;padding:12px 25px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;width:90%}
-.fingerprint{font-size:80px}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:'Segoe UI',sans-serif;text-align:center;padding-bottom:20px;background:radial-gradient(circle at 20% 20%, #2a1500 0%, #0a0a0a 40%, #000 100%);min-height:100vh}
+header{padding:30px 15px 10px}
+.logo{font-size:55px;font-weight:900;letter-spacing:3px;text-shadow:0 0 25px rgba(255,215,0,.5)}
+.logo span{color:gold}
+.sub{color:#ccc;margin-top:5px}
+.owner{border:1px solid rgba(255,255,255,.25);border-radius:50px;display:inline-block;padding:7px 18px;margin-top:12px;font-size:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.owner b{color:gold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:20px auto;padding:0 14px}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px 10px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2)}
+.card:active{transform:scale(.96);border-color:gold;box-shadow:0 0 20px rgba(255,215,0,.4)}
+.card .em{font-size:38px;filter:drop-shadow(0 0 8px rgba(255,215,0,.4))}
+.card h3{margin:10px 0 5px;font-size:17px}
+.card p{font-size:12px;color:#ddd;margin:0;line-height:1.5}
+.full{grid-column:span 2}
+.box{display:none;max-width:520px;margin:10px auto;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+input,textarea{width:92%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;margin:8px 0;font-size:15px;outline:none}
+input::placeholder,textarea::placeholder{color:#bbb}
+button{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#000;border:none;padding:12px 20px;border-radius:14px;font-weight:bold;font-size:15px;cursor:pointer;width:92%;margin-top:8px;box-shadow:0 5px 15px rgba(255,215,0,.3)}
+button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
+button.wa{background:#25D366;color:#fff;box-shadow:0 5px 15px rgba(37,211,102,.4);width:auto;padding:12px 30px;border-radius:50px}
+.result{background:rgba(0,0,0,.4);border:1px dashed rgba(255,215,0,.6);border-radius:14px;padding:12px;margin-top:12px;font-size:14px;line-height:1.7}
+.badge{display:inline-block;background:gold;color:#000;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:20px;margin-top:5px}
+footer{font-size:10px;opacity:.6;margin-top:25px;color:#888;line-height:1.8}
+.idcard{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(0,0,0,.4));border:1px solid rgba(255,215,0,.7);backdrop-filter:blur(10px);border-radius:18px;padding:20px;margin-top:15px;text-align:right}
+.idcard h2{margin:0;color:gold;font-size:22px}
+.idcard p{margin:6px 0;font-size:13px;color:#ddd}
+.chat{height:180px;overflow-y:auto;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:right;font-size:14px;line-height:1.8}
+.chat div{margin-bottom:6px}
 </style>
 </head>
 <body>
-<h1>👆 <span class="gold">بصمتك</span></h1>
-<p>سيب علامتك في الترند | المؤسس: <b>Galal Ashraf</b></p>
-<h2>عدد البصمات: <span id="count" class="gold">0</span></h2>
-<div class="card">
-<p>💌 رسالة من اللي قبلك:</p>
-<h3 id="prevMsg">لسه مفيش حد قبلك.. انت أول بصمة!</h3>
+
+<header>
+<div class="logo">ATHRIX <span>SYSTEM</span></div>
+<div class="sub">سيستم الألعاب والأسرار الأول في مصر</div>
+<div class="owner">المؤسس والمالك: <b>Galal Ashraf</b> 👑</div>
+<div><span class="badge">VERSION 3.0 - GLASS EDITION ✨</span></div>
+<br><button class="wa" onclick="shareWA('ادخل ATHRIX SYSTEM 👑 - سيستم الألعاب والأسرار')">مشاركة على واتساب 📲</button>
+</header>
+
+<div class="grid">
+<div class="card" onclick="openBox('idcard')"><div class="em">🪪</div><h3>بطاقة ATHRIX</h3><p>اعمل كارت عضوية باسمك</p></div>
+<div class="card" onclick="openBox('secret')"><div class="em">💬</div><h3>غرفة الأسرار</h3><p>شات مجهول مع الكل</p></div>
+<div class="card" onclick="openBox('sarhni')"><div class="em">💌</div><h3>صارحني</h3><p>ابعت رسالة مجهولة</p></div>
+<div class="card" onclick="openBox('kashf')"><div class="em">🕵️</div><h3>كشفك</h3><p>خمن مين بعت الرسالة</p></div>
+<div class="card" onclick="openBox('vote')"><div class="em">❤️</div><h3>مين بيحبك؟</h3><p>تصويت مجهول</p></div>
+<div class="card" onclick="openBox('quiz')"><div class="em">🎯</div><h3>مين يعرفك أكتر؟</h3><p>تحدي عنك</p></div>
+<div class="card" onclick="openBox('basma')"><div class="em">👆</div><h3>بصمتك</h3><p>سيب علامتك في الترند</p></div>
+<div class="card" onclick="openBox('capsule')"><div class="em">⏳</div><h3>كبسولة الزمن</h3><p>رسالة للمستقبل</p></div>
+<div class="card full" onclick="openBox('roast')"><div class="em">🔥</div><h3>اتفضحت - وضع الروست</h3><p>ابعت فضيحة وسيب الناس تحكم</p></div>
 </div>
-<div class="card">
-<div class="fingerprint">👆</div>
-<input id="name" placeholder="اكتب اسمك...">
-<input id="msg" placeholder="سيب رسالة للي بعدك...">
-<button onclick="save()">سيب بصمتك</button>
-</div>
-<div class="card" id="myCard" style="display:none">
-<h2 id="myName"></h2>
-<p id="myMsg2"></p>
-<button onclick="share()">مشاركة على واتساب 📲</button>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyAbs7t9OKOjl8NbZw572-dcMEyMhp6Gx8E",
-  authDomain: "athrix-a993b.firebaseapp.com",
-  projectId: "athrix-a993b",
-  storageBucket: "athrix-a993b.firebasestorage.app",
-  messagingSenderId: "555513297078",
-  appId: "1:555513297078:web:adf6f7cbef447931b40e17",
-  measurementId: "G-P5R57VK3HJ"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-async function load(){
-  try{
-    const all = await getDocs(collection(db,"basmat"));
-    document.getElementById('count').innerText = all.size;
-    const q = query(collection(db,"basmat"), orderBy("time","desc"), limit(1));
-    const snap = await getDocs(q);
-    if(!snap.empty){
-      const d = snap.docs[0].data();
-      document.getElementById('prevMsg').innerText = d.msg + " - " + d.name;
-    }
-  }catch(e){ console.log(e); }
-}
-load();
-window.save = async function(){
-  const name = document.getElementById('name').value.trim();
-  const msg = document.getElementById('msg').value.trim();
-  if(!name || !msg) return alert("اكتب اسمك ورسالتك الأول");
-  await addDoc(collection(db,"basmat"), {name, msg, time: Date.now()});
-  document.getElementById('myCard').style.display='block';
-  document.getElementById('myName').innerText = "بصمة " + name;
-  document.getElementById('myMsg2').innerText = msg;
-  load();
-  alert("تم! بصمتك اتسجلت 👆");
-}
-window.share = function(){
-  window.open("https://wa.me/?text=" + encodeURIComponent("سيبت بصمتي في ترند بصمتك 👆 تعال سيب بصمتك انت كمان"));
-}
+
+<div id="idcard" class="box"><h2>🪪 بطاقة ATHRIX</h2><p>اكتب اسمك واعمل كارتك الخاص</p><input id="idName" placeholder="اكتب اسمك..."><button onclick="makeID()">اعمل بطاقتي 👑</button><div id="idOut"></div></div>
+
+<div id="secret" class="box"><h2>💬 غرفة الأسرار</h2><p>انت هنا مجهول.. اسمك المستعار: <b id="nick" style="color:gold">الشبح 👻</b></p><div class="chat" id="chatBox"><div><b style="color:gold">المجهول:</b> حد هنا؟ 👀</div><div><b style="color:gold">الشبح:</b> انا هنا بس محدش يعرفني 😈</div></div><input id="chatMsg" placeholder="اكتب رسالة مجهولة..."><button onclick="sendChat()">ابعت في الغرفة</button></div>
+
+<div id="sarhni" class="box"><h2>💌 صارحني</h2><textarea id="sMsg" placeholder="اكتب رسالتك المجهولة..."></textarea><button onclick="copyText('sMsg','تم نسخ رسالتك')">نسخ الرسالة 📋</button><button class="ghost" onclick="shareWA('صارحني في ATHRIX')">مشاركة واتساب</button></div>
+
+<div id="kashf" class="box"><h2>🕵️ كشفك</h2><p>واحد صاحبك بعت: <b>"انت أكتر واحد ضحكني السنة دي"</b><br>تفتكر مين؟</p><button onclick="guess(this,false)">أحمد</button><button onclick="guess(this,false)">يوسف</button><button onclick="guess(this,true)">عمر</button><div class="result" id="kOut">اختار واحد وشوف هتكشفه ولا لأ...</div></div>
+
+<div id="vote" class="box"><h2>❤️ مين بيحبك؟</h2><button onclick="vote('بيحبك ❤️')">بيحبك ❤️</button><button onclick="vote('بيغير منك 😒')">بيغير منك 😒</button><button onclick="vote('معجب بيك 😍')">معجب بيك 😍</button><div class="result" id="vOut">بيحبك: 0 | بيغير: 0 | معجب: 0</div></div>
+
+<div id="quiz" class="box"><h2>🎯 مين يعرفك أكتر؟</h2><p><b>سؤال 1:</b> أكتر أكلة بتحبها؟</p><button onclick="qAns(this,true)">كشري</button><button onclick="qAns(this,false)">بيتزا</button><button onclick="qAns(this,false)">شاورما</button><div class="result" id="qOut">لو جاوبت صح، انت تعرف جلال بجد 👑</div></div>
+
+<div id="basma" class="box"><h2>👆 بصمتك</h2><p>عدد البصمات: <b id="count" style="color:gold">0</b></p><input id="bName" placeholder="اسمك..."><input id="bMsg" placeholder="سيب رسالة للي بعدك..."><button onclick="saveBasma()">سيب بصمتك</button><div class="result" id="bOut">لسه مفيش حد قبلك.. انت أول بصمة!</div></div>
+
+<div id="capsule" class="box"><h2>⏳ كبسولة الزمن</h2><textarea id="cMsg" placeholder="اكتب رسالة هتتفتح بعد سنة..."></textarea><button onclick="copyText('cMsg','تم قفل الكبسولة! هتتفتح بعد سنة ⏳')">اقفل الكبسولة 🔒</button><div class="result">الكبسولة اتقفلت.. ممنوع الفتح قبل ميعادها 😈</div></div>
+
+<div id="roast" class="box"><h2>🔥 اتفضحت</h2><p>فضيحة النهاردة: <b>"بيخاف من القطط"</b><br>تفتكر حقيقية ولا كدب؟</p><button onclick="roast(true)">حقيقية 😂</button><button onclick="roast(false)">كدب 🙄</button><div class="result" id="rOut">حقيقية: 0 | كدب: 0</div></div>
+
+<footer>
+© 2026 Galal Ashraf - ATHRIX<br>
+All Rights Reserved
+</footer>
+
+<script>
+let votes={love:0,jealous:0,crush:0}, roastV={t:0,f:0};
+let nicks=['الشبح 👻','المجهول 🥷','الفضولي 👀','الملك 👑','الغامض 😈'];
+document.getElementById('nick').innerText=nicks[Math.floor(Math.random()*nicks.length)];
+function openBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function copyText(id,msg){let v=document.getElementById(id).value;if(!v) return alert('اكتب حاجة الأول');navigator.clipboard.writeText(v);alert(msg);}
+function shareWA(t){window.open('https://wa.me/?text='+encodeURIComponent(t+' 👑 https://cabomasr486-svg.github.io/ATHRIX/'));}
+function guess(btn,ok){document.getElementById('kOut').innerText=ok?'صح! كشفته 🎉 اسمه عمر، اتفضح خلاص':'غلط! مش هو ده، حاول تاني 😂';}
+function vote(type){if(type.includes('بيحبك'))votes.love++;else if(type.includes('بيغير'))votes.jealous++;else votes.crush++;document.getElementById('vOut').innerText='بيحبك: '+votes.love+' | بيغير: '+votes.jealous+' | معجب: '+votes.crush;}
+function qAns(btn,ok){document.getElementById('qOut').innerText=ok?'صح يا وحش! انت تعرفه بجد 👑':'غلط! انت لسه متعرفوش كويس 😂';}
+function roast(t){if(t)roastV.t++;else roastV.f++;document.getElementById('rOut').innerText='حقيقية: '+roastV.t+' | كدب: '+roastV.f+' - لو وصلت 70% حقيقية، الاسم هيتكشف!';}
+function saveBasma(){let n=document.getElementById('bName').value, m=document.getElementById('bMsg').value;if(!n||!m) return alert('اكتب اسمك ورسالتك');let c=parseInt(document.getElementById('count').innerText)+1;document.getElementById('count').innerText=c;document.getElementById('bOut').innerText='بصمة '+n+': '+m;alert('تم! بصمتك اتسجلت 👆');}
+function makeID(){let n=document.getElementById('idName').value;if(!n) return alert('اكتب اسمك الأول');let num=Math.floor(1000+Math.random()*9000);document.getElementById('idOut').innerHTML='<div class="idcard"><p>ATHRIX SYSTEM 👑</p><h2>'+n+'</h2><p>رقم العضوية: ATH-'+num+'</p><p>الرتبة: عضو ذهبي ⭐</p><p>المؤسس: Galal Ashraf</p></div><button onclick="shareWA(\'انا بقيت عضو في ATHRIX 👑 رقم عضويتي ATH-'+num+'\')">مشاركة بطاقتي 📲</button>';}
+function sendChat(){let m=document.getElementById('chatMsg').value;if(!m) return;let nick=document.getElementById('nick').innerText;let box=document.getElementById('chatBox');box.innerHTML+='<div><b style="color:gold">'+nick+':</b> '+m+'</div>';document.getElementById('chatMsg').value='';box.scrollTop=box.scrollHeight;}
 </script>
 </body>
 </html>
